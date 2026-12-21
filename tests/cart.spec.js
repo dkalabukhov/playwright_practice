@@ -21,15 +21,6 @@ test.describe('cart', () => {
     });
 
     test('checkout', async ({ authenticatedPage }) => {
-        await authenticatedPage.goto('https://www.saucedemo.com/');
-
-        await authenticatedPage.getByPlaceholder(/username/i).fill('standard_user');
-        await authenticatedPage.getByPlaceholder(/password/i).fill('secret_sauce');
-
-        await authenticatedPage.getByRole('button', { name: /login/i }).click();
-
-        await authenticatedPage.waitForURL('**/inventory.html');
-
         await authenticatedPage.getByTestId('add-to-cart-sauce-labs-backpack').click();
         
         await authenticatedPage.getByTestId('add-to-cart-sauce-labs-bike-light').click();

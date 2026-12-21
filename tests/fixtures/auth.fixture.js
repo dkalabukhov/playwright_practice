@@ -1,5 +1,5 @@
 import { test as base, expect } from '@playwright/test';
-import { USERS } from '../config/users.confing';
+import { USERS } from '../config/users.config';
 
 export const test = base.extend({
     authenticatedPage: async ({page}, use) => {

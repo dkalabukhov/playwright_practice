@@ -1,8 +1,8 @@
-import { USERS } from './config/users.confing';
+import { USERS } from './config/users.config';
 import { test, expect } from '@playwright/test';
 
 test.describe('authorization', () => {
-    test('standardUser', async ({ page }) => {
+    test('should login successfully with standardUser', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.standard.username);
@@ -14,7 +14,7 @@ test.describe('authorization', () => {
 
         await expect(page.getByTestId('title')).toHaveText(/products/i);
     });
-    test('lockedOutUser', async ({ page }) => {
+    test('should login successfully with lockedOutUser', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.lockedOut.username);
@@ -24,7 +24,7 @@ test.describe('authorization', () => {
 
         await expect(page.getByTestId('error')).toHaveText('Epic sadface: Sorry, this user has been locked out.')
     });
-    test('problem_user', async ({ page }) => {
+    test('should login successfully with problem_user', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.problem.username);
@@ -36,7 +36,7 @@ test.describe('authorization', () => {
 
         await expect(page.getByTestId('title')).toHaveText(/products/i);
     });
-    test('performance_glitch_user', async ({ page }) => {
+    test('should login successfully with performance_glitch_user', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.performanceGlitch.username);
@@ -48,7 +48,7 @@ test.describe('authorization', () => {
 
         await expect(page.getByTestId('title')).toBeVisible({ timeout: 15_000});
     });
-    test('error_user', async ({ page }) => {
+    test('should login successfully with error_user', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.error.username);
@@ -60,7 +60,7 @@ test.describe('authorization', () => {
 
         await expect(page.getByTestId('title')).toHaveText(/products/i);
     });
-    test('visual_user', async ({ page }) => {
+    test('should login successfully with visual_user', async ({ page }) => {
         await page.goto('/');
 
         await page.getByPlaceholder(/username/i).fill(USERS.visual.username);
