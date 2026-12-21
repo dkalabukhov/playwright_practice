@@ -1,4 +1,4 @@
-import { USERS } from './config/users';
+import { USERS } from './config/users.confing';
 import { test, expect } from '@playwright/test';
 
 test.describe('authorization', () => {
